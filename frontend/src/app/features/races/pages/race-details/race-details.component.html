@@ -1,0 +1,155 @@
+<div class="race-details-container">
+    <p-toast></p-toast>
+
+    <div class="header-section">
+        <button pButton type="button" icon="pi pi-arrow-left" class="p-button-text back-button" (click)="goBack()"
+            label="Back to Races"></button>
+
+        <div class="race-header" *ngIf="!loading && race">
+            <div class="header-content">
+                <div class="header-text">
+                    <h1 class="page-title">
+                        <i class="pi pi-map-marker"></i>
+                        {{ race.location }}
+                    </h1>
+                    <p class="page-subtitle">Race Details & Entries</p>
+                </div>
+                <div class="action-buttons">
+                    <button pButton *ngIf="isUpcoming()" type="button" label="Enter This Race" icon="pi pi-plus-circle"
+                        class="enter-race-button" (click)="enterRace()"></button>
+                    <button pButton *ngIf="isAdmin && isFinished() && !hasResults()" type="button" label="Finalize Race"
+                        icon="pi pi-check-square" class="p-button-warning finalize-button"
+                        (click)="finalizeRace()"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading-state" *ngIf="loading">
+        <p-progressSpinner></p-progressSpinner>
+        <p>Loading race details...</p>
+    </div>
+
+    <div class="content-section" *ngIf="!loading && race">
+        <div class="info-card glass-effect">
+            <h2 class="card-title">
+                <i class="pi pi-info-circle"></i>
+                Race Information
+            </h2>
+
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="label">Location</span>
+                    <span class="value">
+                        <i class="pi pi-map-marker"></i>
+                        {{ race.location }}
+                    </span>
+                </div>
+
+                <div class="info-item">
+                    <span class="label">Distance</span>
+                    <span class="value">
+                        <i class="pi pi-compass"></i>
+                        {{ race.distance }} km
+                    </span>
+                </div>
+
+                <div class="info-item">
+                    <span class="label">Liberation Time</span>
+                    <span class="value">
+                        <i class="pi pi-clock"></i>
+                        {{ race.liberationDateTime | date:'medium' }}
+                    </span>
+                </div>
+
+                <div class="info-item">
+                    <span class="label">Total Entries</span>
+                    <span class="value">
+                        <i class="pi pi-users"></i>
+                        {{ entryCount }} pigeon(s)
+                    </span>
+                </div>
+
+                <div class="info-item">
+                    <span class="label">Status</span>
+                    <span class="value">
+                        <span class="status-badge" [ngClass]="isUpcoming() ? 'upcoming' : 'finished'">
+                            <i [class]="isUpcoming() ? 'pi pi-calendar' : 'pi pi-check-circle'"></i>
+                            {{ isUpcoming() ? 'Upcoming' : 'Finished' }}
+                        </span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="entries-card glass-effect">
+            <h2 class="card-title">
+                <i [class]="hasResults() ? 'pi pi-trophy' : 'pi pi-list'"></i>
+                {{ hasResults() ? 'Race Results' : 'Race Entries' }} ({{ raceEntries.length }})
+            </h2>
+
+            <div class="results-list" *ngIf="raceEntries.length > 0 && hasResults()">
+                <div class="result-item" *ngFor="let entry of raceEntries" [class]="getMedalClass(entry.position!)">
+                    <div class="position-badge" [class]="getMedalClass(entry.position!)">
+                        <i [class]="'pi ' + getMedalIcon(entry.position!)"></i>
+                        <span class="position-number">{{ entry.position }}</span>
+                    </div>
+
+                    <div class="result-content">
+                        <div class="result-header">
+                            <div class="pigeon-info">
+                                <span class="ring-number">{{ entry.ringNumber }}</span>
+                                <span class="pigeon-details">{{ entry.color }} • {{ entry.sex }}</span>
+                            </div>
+                            <div class="owner-info">
+                                <i class="pi pi-user"></i>
+                                <span>{{ entry.username }}</span>
+                            </div>
+                        </div>
+                        <div class="result-footer">
+                            <span class="score-badge">
+                                <i class="pi pi-chart-line"></i>
+                                Score: {{ entry.score?.toFixed(4) }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="medal-icon" *ngIf="entry.position && entry.position <= 3">
+                        <i class="pi pi-trophy"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="entries-list" *ngIf="raceEntries.length > 0 && !hasResults()">
+                <div class="entry-item" *ngFor="let entry of raceEntries">
+                    <div class="entry-header">
+                        <div class="pigeon-info">
+                            <span class="ring-number">{{ entry.ringNumber }}</span>
+                            <span class="pigeon-details">{{ entry.color }} • {{ entry.sex }}</span>
+                        </div>
+                        <div class="owner-info">
+                            <i class="pi pi-user"></i>
+                            <span>{{ entry.username }}</span>
+                        </div>
+                    </div>
+                    <div class="entry-footer">
+                        <span class="entry-date">
+                            <i class="pi pi-calendar"></i>
+                            Entered: {{ entry.enteredAt | date:'short' }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="empty-state" *ngIf="raceEntries.length === 0">
+                <i class="pi pi-inbox empty-icon"></i>
+                <h3>No Entries Yet</h3>
+                <p>Be the first to enter this race!</p>
+                <button pButton *ngIf="isUpcoming()" type="button" label="Enter Race" icon="pi pi-plus"
+                    class="p-button-outlined" (click)="enterRace()"></button>
+            </div>
+        </div>
+    </div>
+
+    <p-confirmDialog></p-confirmDialog>
+</div>

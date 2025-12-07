@@ -1,0 +1,304 @@
+.races-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header-section {
+  margin-bottom: 2rem;
+
+  .header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  .header-text {
+    flex: 1;
+  }
+
+  .page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #2d3748;
+    margin: 0 0 0.5rem 0;
+    display: flex;
+    align-items: center;
+
+    i {
+      color: #667eea;
+    }
+  }
+
+  .page-subtitle {
+    font-size: 1.1rem;
+    color: #718096;
+    margin: 0;
+  }
+
+  .header-buttons {
+    display: flex;
+    gap: 1rem;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      width: 100%;
+    }
+  }
+
+  .create-race-button {
+    background: linear-gradient(45deg, #10b981, #059669);
+    border: none;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      width: 100%;
+    }
+  }
+
+  .enter-race-button {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    border: none;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(118, 75, 162, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      width: 100%;
+    }
+  }
+}
+
+::ng-deep .races-tabs {
+  .p-tabview-nav {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 12px 12px 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-bottom: none;
+
+    li {
+      .p-tabview-nav-link {
+        background: transparent;
+        border: none;
+        color: #4a5568;
+        font-weight: 600;
+        padding: 1rem 1.5rem;
+
+        &:not(.p-disabled):focus {
+          box-shadow: none;
+        }
+      }
+
+      &.p-highlight .p-tabview-nav-link {
+        background: linear-gradient(45deg, #667eea, #764ba2);
+        color: white;
+        border-radius: 8px;
+      }
+    }
+  }
+
+  .p-tabview-panels {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-radius: 0 0 12px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 2rem;
+  }
+}
+
+.races-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+.glass-effect {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+}
+
+.race-card {
+  padding: 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.25);
+  }
+
+  &.finished {
+    opacity: 0.85;
+  }
+
+  .race-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid rgba(102, 126, 234, 0.2);
+
+    .race-status {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+
+      &.upcoming {
+        background: rgba(59, 130, 246, 0.1);
+        color: #3b82f6;
+
+        i {
+          color: #3b82f6;
+        }
+      }
+
+      &.finished {
+        background: rgba(16, 185, 129, 0.1);
+        color: #10b981;
+
+        i {
+          color: #10b981;
+        }
+      }
+    }
+
+    .race-location {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #4a5568;
+      font-weight: 600;
+
+      i {
+        color: #667eea;
+      }
+    }
+  }
+
+  .race-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+
+    .race-info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      .label {
+        font-weight: 600;
+        color: #4a5568;
+        font-size: 0.95rem;
+      }
+
+      .value {
+        color: #2d3748;
+        font-weight: 500;
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .race-footer {
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+
+    button {
+      width: 100%;
+      border-color: #667eea;
+      color: #667eea;
+
+      &:hover {
+        background: #667eea;
+        color: white;
+      }
+    }
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 2rem;
+
+  .empty-icon {
+    font-size: 4rem;
+    color: #cbd5e0;
+    margin-bottom: 1rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+    color: #4a5568;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    color: #718096;
+    font-size: 1rem;
+  }
+}
+
+.loading-state {
+  text-align: center;
+  padding: 4rem 2rem;
+
+  p {
+    margin-top: 1rem;
+    color: #718096;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .races-container {
+    padding: 1rem;
+  }
+
+  .header-section {
+    .page-title {
+      font-size: 2rem;
+    }
+
+    .page-subtitle {
+      font-size: 1rem;
+    }
+  }
+
+  .races-grid {
+    grid-template-columns: 1fr;
+  }
+
+  ::ng-deep .races-tabs .p-tabview-panels {
+    padding: 1rem;
+  }
+}

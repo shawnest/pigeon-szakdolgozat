@@ -1,0 +1,7 @@
+<div class="empty-state">
+    <i [class]="'pi ' + icon + ' empty-icon'"></i>
+    <h3>{{ title }}</h3>
+    <p *ngIf="message">{{ message }}</p>
+    <button *ngIf="buttonLabel" pButton type="button" [label]="buttonLabel" [icon]="buttonIcon"
+        class="p-button-outlined" (click)="onButtonClick()"></button>
+</div>

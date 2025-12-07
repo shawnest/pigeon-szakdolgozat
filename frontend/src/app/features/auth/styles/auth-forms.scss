@@ -1,0 +1,91 @@
+.p-field {
+  margin-bottom: 1.5rem;
+
+  ::ng-deep .p-inputtext {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(209, 213, 219, 0.5);
+    border-radius: 8px;
+    padding: 1rem;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.2);
+      border-color: #764ba2;
+    }
+  }
+
+  ::ng-deep .p-float-label label {
+    margin-top: -0.5rem;
+    color: #718096;
+  }
+
+  ::ng-deep .p-inputtext:focus~label,
+  ::ng-deep .p-inputtext.p-filled~label {
+    top: -0.75rem;
+    font-size: 0.85rem;
+    color: #764ba2;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0 0.5rem;
+    border-radius: 4px;
+  }
+
+  .p-error {
+    color: #e53e3e;
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    margin-left: 0.25rem;
+  }
+}
+
+.gradient-button {
+  background: linear-gradient(45deg, #667eea, #764ba2);
+  border: none;
+  border-radius: 8px;
+  padding: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(118, 75, 162, 0.4);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.login-link,
+.register-link {
+  color: #764ba2;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: #5a3780;
+    text-decoration: underline;
+  }
+}
+
+.text-secondary-medium {
+  color: #718096;
+  font-weight: 500;
+}
+
+::ng-deep {
+  .p-password {
+    width: 100%;
+  }
+
+  .p-password-panel {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+  }
+}

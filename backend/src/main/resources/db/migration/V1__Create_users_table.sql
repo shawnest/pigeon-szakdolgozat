@@ -1,0 +1,13 @@
+CREATE SEQUENCE users_id_seq;
+
+CREATE TABLE users (
+    id BIGINT PRIMARY KEY DEFAULT nextval('users_id_seq'),
+    username TEXT NOT NULL UNIQUE,
+    email TEXT NOT NULL UNIQUE,
+    password TEXT NOT NULL,
+    role VARCHAR(20) NOT NULL DEFAULT 'USER',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER SEQUENCE users_id_seq OWNED BY users.id;

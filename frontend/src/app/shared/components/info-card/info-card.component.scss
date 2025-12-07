@@ -1,0 +1,9 @@
+@import 'src/styles/shared-components';
+
+.info-card {
+  @include glass-effect;
+}
+
+.card-title {
+  @include card-title;
+}

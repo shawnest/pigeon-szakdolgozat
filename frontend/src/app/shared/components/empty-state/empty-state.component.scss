@@ -1,0 +1,16 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.empty-state {
+    @include empty-state;
+
+    button {
+        border-color: $primary-purple;
+        color: $primary-purple;
+
+        &:hover {
+            background: $primary-purple;
+            color: white;
+        }
+    }
+}

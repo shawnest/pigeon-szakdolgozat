@@ -1,0 +1,162 @@
+<div class="races-container">
+  <p-toast></p-toast>
+
+  <div class="header-section p-mb-4">
+    <div class="header-content">
+      <div class="header-text">
+        <h1 class="page-title">
+          <i class="pi pi-flag p-mr-2"></i>
+          Races
+        </h1>
+        <p class="page-subtitle">Browse and participate in pigeon races</p>
+      </div>
+      <div class="header-buttons">
+        <button 
+          pButton 
+          *ngIf="isAdmin()"
+          label="Create Race" 
+          icon="pi pi-plus"
+          class="p-button-lg create-race-button"
+          (click)="createRace()"
+        ></button>
+        <button 
+          pButton 
+          label="Enter Race" 
+          icon="pi pi-plus-circle"
+          class="p-button-lg enter-race-button"
+          routerLink="/races/enter"
+        ></button>
+      </div>
+    </div>
+  </div>
+
+  <p-tabView [(activeIndex)]="activeTab" styleClass="races-tabs">
+    <p-tabPanel header="Upcoming" leftIcon="pi pi-calendar-plus">
+      <div class="races-grid" *ngIf="!loading && upcomingRaces.length > 0">
+        <div class="race-card glass-effect" *ngFor="let race of upcomingRaces">
+          <div class="race-header">
+            <div class="race-status upcoming">
+              <i class="pi pi-clock"></i>
+              <span>{{ getTimeUntilRace(race) }}</span>
+            </div>
+            <div class="race-location">
+              <i class="pi pi-map-marker"></i>
+              <span>{{ race.location }}</span>
+            </div>
+          </div>
+
+          <div class="race-body">
+            <div class="race-info-row">
+              <span class="label">Distance:</span>
+              <span class="value">{{ formatDistance(race.distance) }}</span>
+            </div>
+
+            <div class="race-info-row">
+              <span class="label">Liberation:</span>
+              <span class="value">{{ formatDate(race.liberationDateTime) }}</span>
+            </div>
+          </div>
+
+          <div class="race-footer">
+            <button pButton label="View Details" icon="pi pi-arrow-right" class="p-button-sm p-button-outlined"
+              (click)="viewRaceDetails(race.id)"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="!loading && upcomingRaces.length === 0">
+        <i class="pi pi-calendar-times empty-icon"></i>
+        <h3>No Upcoming Races</h3>
+        <p>There are no scheduled races at the moment. Check back later!</p>
+      </div>
+    </p-tabPanel>
+
+    <p-tabPanel header="Finished" leftIcon="pi pi-check-circle">
+      <div class="races-grid" *ngIf="!loading && finishedRaces.length > 0">
+        <div class="race-card glass-effect finished" *ngFor="let race of finishedRaces">
+          <div class="race-header">
+            <div class="race-status finished">
+              <i class="pi pi-check"></i>
+              <span>Completed</span>
+            </div>
+            <div class="race-location">
+              <i class="pi pi-map-marker"></i>
+              <span>{{ race.location }}</span>
+            </div>
+          </div>
+
+          <div class="race-body">
+            <div class="race-info-row">
+              <span class="label">Distance:</span>
+              <span class="value">{{ formatDistance(race.distance) }}</span>
+            </div>
+
+            <div class="race-info-row">
+              <span class="label">Liberation:</span>
+              <span class="value">{{ formatDate(race.liberationDateTime) }}</span>
+            </div>
+          </div>
+
+          <div class="race-footer">
+            <button pButton label="View Results" icon="pi pi-trophy" class="p-button-sm p-button-outlined"
+              (click)="viewRaceDetails(race.id)"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="!loading && finishedRaces.length === 0">
+        <i class="pi pi-inbox empty-icon"></i>
+        <h3>No Finished Races</h3>
+        <p>No races have been completed yet.</p>
+      </div>
+    </p-tabPanel>
+
+    <p-tabPanel header="All Races" leftIcon="pi pi-list">
+      <div class="races-grid" *ngIf="!loading && allRaces.length > 0">
+        <div class="race-card glass-effect" *ngFor="let race of allRaces"
+          [class.finished]="getRaceStatus(race) === 'finished'">
+          <div class="race-header">
+            <div class="race-status" [class.upcoming]="getRaceStatus(race) === 'upcoming'"
+              [class.finished]="getRaceStatus(race) === 'finished'">
+              <i [class]="getRaceStatus(race) === 'upcoming' ? 'pi pi-clock' : 'pi pi-check'"></i>
+              <span>{{ getRaceStatus(race) === 'upcoming' ? getTimeUntilRace(race) : 'Completed' }}</span>
+            </div>
+            <div class="race-location">
+              <i class="pi pi-map-marker"></i>
+              <span>{{ race.location }}</span>
+            </div>
+          </div>
+
+          <div class="race-body">
+            <div class="race-info-row">
+              <span class="label">Distance:</span>
+              <span class="value">{{ formatDistance(race.distance) }}</span>
+            </div>
+
+            <div class="race-info-row">
+              <span class="label">Liberation:</span>
+              <span class="value">{{ formatDate(race.liberationDateTime) }}</span>
+            </div>
+          </div>
+
+          <div class="race-footer">
+            <button pButton [label]="getRaceStatus(race) === 'upcoming' ? 'View Details' : 'View Results'"
+              [icon]="getRaceStatus(race) === 'upcoming' ? 'pi pi-arrow-right' : 'pi pi-trophy'"
+              class="p-button-sm p-button-outlined" (click)="viewRaceDetails(race.id)"></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="!loading && allRaces.length === 0">
+        <i class="pi pi-inbox empty-icon"></i>
+        <h3>No Races Available</h3>
+        <p>There are no races in the system yet.</p>
+      </div>
+    </p-tabPanel>
+  </p-tabView>
+
+  <div class="loading-state" *ngIf="loading">
+    <p-progressSpinner></p-progressSpinner>
+    <p>Loading races...</p>
+  </div>
+</div>

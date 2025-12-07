@@ -1,0 +1,12 @@
+@import '../../styles/variables';
+
+.loading-state {
+    text-align: center;
+    padding: $spacing-3xl $spacing-xl;
+
+    p {
+        margin-top: $spacing-md;
+        color: $text-light;
+        font-size: 1.1rem;
+    }
+}

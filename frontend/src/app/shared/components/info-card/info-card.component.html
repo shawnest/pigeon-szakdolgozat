@@ -1,0 +1,7 @@
+<div class="info-card glass-effect" [style.padding]="padding">
+  <h2 class="card-title" *ngIf="title">
+    <i [class]="'pi ' + icon" *ngIf="icon"></i>
+    {{ title }}
+  </h2>
+  <ng-content></ng-content>
+</div>

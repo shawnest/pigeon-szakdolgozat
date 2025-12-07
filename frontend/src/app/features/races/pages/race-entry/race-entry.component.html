@@ -1,0 +1,150 @@
+<div class="race-entry-container">
+  <p-toast></p-toast>
+
+  <div class="header-section p-mb-4">
+    <h1 class="page-title">
+      <i class="pi pi-plus-circle p-mr-2"></i>
+      Enter Race
+    </h1>
+    <p class="page-subtitle">Select a race and basket your pigeons</p>
+  </div>
+
+  <div class="entry-content" *ngIf="!loading">
+    <div class="selection-grid">
+      <div class="selection-card glass-effect">
+        <div class="card-header">
+          <h2>
+            <i class="pi pi-flag"></i>
+            Select Race
+          </h2>
+          <p>Choose an upcoming race to enter</p>
+        </div>
+
+        <div class="races-list" *ngIf="upcomingRaces.length > 0">
+          <div 
+            class="race-item" 
+            *ngFor="let race of upcomingRaces"
+            [class.selected]="selectedRace?.id === race.id"
+            (click)="onRaceSelect(race)">
+            <div class="race-item-header">
+              <span class="race-location">
+                <i class="pi pi-map-marker"></i>
+                {{ race.location }}
+              </span>
+              <span class="race-countdown">
+                <i class="pi pi-clock"></i>
+                {{ getTimeUntilRace(race) }}
+              </span>
+            </div>
+            <div class="race-item-details">
+              <span>{{ formatDistance(race.distance) }}</span>
+              <span>{{ formatDate(race.liberationDateTime) }}</span>
+            </div>
+            <div class="race-entered-badge" *ngIf="getEnteredCount(race.id) > 0">
+              <i class="pi pi-check"></i>
+              {{ getEnteredCount(race.id) }} entered
+            </div>
+            <i class="pi pi-check-circle selection-indicator" *ngIf="selectedRace?.id === race.id"></i>
+          </div>
+        </div>
+
+        <div class="empty-message" *ngIf="upcomingRaces.length === 0">
+          <i class="pi pi-calendar-times"></i>
+          <p>No upcoming races available</p>
+        </div>
+      </div>
+
+      <div class="selection-card glass-effect">
+        <div class="card-header">
+          <h2>
+            <i class="pi pi-users"></i>
+            Select Pigeons
+          </h2>
+          <p *ngIf="!selectedRace">Choose pigeons to enter</p>
+          <p *ngIf="selectedRace">
+            {{ selectedPigeons.length }} selected
+            <span *ngIf="getEnteredCount(selectedRace.id) > 0" class="entered-count">
+              • {{ getEnteredCount(selectedRace.id) }} already entered
+            </span>
+          </p>
+        </div>
+
+        <div class="pigeons-list" *ngIf="myPigeons.length > 0 && selectedRace">
+          <div 
+            class="pigeon-item" 
+            *ngFor="let pigeon of myPigeons"
+            [class.selected]="isPigeonSelected(pigeon)"
+            [class.entered]="isPigeonEntered(pigeon)"
+            (click)="togglePigeonSelection(pigeon)">
+            <div class="pigeon-info">
+              <span class="pigeon-ring">
+                <i class="pi pi-tag"></i>
+                {{ pigeon.ringNumber }}
+              </span>
+              <span class="pigeon-details">
+                {{ pigeon.color }} • {{ pigeon.sex }}
+              </span>
+              <span class="entered-badge" *ngIf="isPigeonEntered(pigeon)">
+                <i class="pi pi-check-circle"></i>
+                Already Entered
+              </span>
+            </div>
+            <div class="pigeon-ability">
+              <span class="ability-label">Ability:</span>
+              <div class="ability-bar">
+                <div 
+                  class="ability-fill" 
+                  [style.width.%]="pigeon.ability"
+                  [style.background]="pigeon.ability >= 70 ? '#10b981' : pigeon.ability >= 50 ? '#3b82f6' : '#f59e0b'"
+                ></div>
+              </div>
+              <span class="ability-value">{{ pigeon.ability }}</span>
+            </div>
+            <i class="pi pi-check-circle selection-indicator" *ngIf="isPigeonSelected(pigeon)"></i>
+            <i class="pi pi-times-circle withdraw-indicator" *ngIf="isPigeonEntered(pigeon)" title="Click to withdraw"></i>
+          </div>
+        </div>
+
+        <div class="empty-message" *ngIf="myPigeons.length === 0">
+          <i class="pi pi-inbox"></i>
+          <p>No pigeons in your loft</p>
+        </div>
+
+        <div class="empty-message" *ngIf="myPigeons.length > 0 && !selectedRace">
+          <i class="pi pi-arrow-left"></i>
+          <p>Please select a race first</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="submit-section" *ngIf="selectedRace && selectedPigeons.length > 0">
+      <div class="submit-card glass-effect">
+        <div class="submit-summary">
+          <div class="summary-item">
+            <i class="pi pi-flag"></i>
+            <span>{{ selectedRace.location }}</span>
+          </div>
+          <div class="summary-divider"></div>
+          <div class="summary-item">
+            <i class="pi pi-users"></i>
+            <span>{{ selectedPigeons.length }} Pigeon(s)</span>
+          </div>
+        </div>
+        <button 
+          pButton 
+          label="Basket Pigeons" 
+          icon="pi pi-check"
+          class="p-button-lg submit-button"
+          [loading]="submitting"
+          [disabled]="submitting"
+          (click)="submitEntries()"
+        ></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="loading-state" *ngIf="loading">
+    <p-progressSpinner></p-progressSpinner>
+    <p>Loading data...</p>
+  </div>
+</div>

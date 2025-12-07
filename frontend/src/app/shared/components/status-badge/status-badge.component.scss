@@ -1,0 +1,24 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+
+.status-badge {
+    @include status-badge($badge-upcoming-bg, $badge-upcoming-color);
+
+    &.upcoming {
+        background: $badge-upcoming-bg;
+        color: $badge-upcoming-color;
+
+        i {
+            color: $badge-upcoming-color;
+        }
+    }
+
+    &.finished {
+        background: $badge-finished-bg;
+        color: $badge-finished-color;
+
+        i {
+            color: $badge-finished-color;
+        }
+    }
+}

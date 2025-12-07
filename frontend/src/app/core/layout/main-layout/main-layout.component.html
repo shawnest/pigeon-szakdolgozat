@@ -1,0 +1,26 @@
+<div class="layout-wrapper">
+    <div class="topbar">
+        <div class="topbar-content">
+            <p-menubar [model]="items">
+                <ng-template pTemplate="start">
+                    <div class="logo-container">
+                        <span class="logo-text">Pigeon Racing</span>
+                    </div>
+                </ng-template>
+                <ng-template pTemplate="end">
+                    <div class="user-profile">
+                        <p-menu #menu [model]="userMenuItems" [popup]="true"></p-menu>
+                        <p-avatar icon="pi pi-user" styleClass="mr-2 cursor-pointer" shape="circle"
+                            (click)="menu.toggle($event)"></p-avatar>
+                    </div>
+                </ng-template>
+            </p-menubar>
+        </div>
+    </div>
+
+    <div class="layout-content">
+        <div class="content-container">
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>

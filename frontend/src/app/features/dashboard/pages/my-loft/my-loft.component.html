@@ -1,0 +1,57 @@
+<div class="my-loft-container">
+  <p-toast></p-toast>
+
+  <div class="header-section p-mb-4">
+    <h1 class="page-title">
+      <i class="pi pi-home p-mr-2"></i>
+      My Loft
+    </h1>
+    <p class="page-subtitle">Manage your racing pigeons</p>
+  </div>
+
+  <div class="pigeons-grid" *ngIf="!loading && pigeons.length > 0">
+    <div class="pigeon-card glass-effect" *ngFor="let pigeon of pigeons">
+      <div class="pigeon-header">
+        <div class="ring-number">
+          <i class="pi pi-tag p-mr-2"></i>
+          {{ pigeon.ringNumber }}
+        </div>
+        <div class="sex-badge" [style.color]="pigeon.sex === 'MALE' ? '#3b82f6' : '#ec4899'">
+          <i [class]="getSexIcon(pigeon.sex)"></i>
+        </div>
+      </div>
+
+      <div class="pigeon-body">
+        <div class="info-row">
+          <span class="label">Color:</span>
+          <span class="value">{{ pigeon.color }}</span>
+        </div>
+
+        <div class="info-row">
+          <span class="label">Ability:</span>
+          <div class="ability-container">
+            <div class="ability-bar">
+              <div 
+                class="ability-fill" 
+                [style.width.%]="pigeon.ability"
+                [style.background]="getAbilityColor(pigeon.ability)"
+              ></div>
+            </div>
+            <span class="ability-value">{{ pigeon.ability }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && pigeons.length === 0">
+    <i class="pi pi-inbox empty-icon"></i>
+    <h3>No Pigeons Yet</h3>
+    <p>Your loft is empty. Pigeons will appear here once they are added to your account.</p>
+  </div>
+
+  <div class="loading-state" *ngIf="loading">
+    <p-progressSpinner></p-progressSpinner>
+    <p>Loading your pigeons...</p>
+  </div>
+</div>

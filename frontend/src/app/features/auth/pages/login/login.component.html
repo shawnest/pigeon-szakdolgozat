@@ -1,0 +1,59 @@
+<app-auth-layout 
+  title="Welcome Back" 
+  subtitle="Login to your Pigeon Racing account">
+  <p-toast></p-toast>
+  
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="p-fluid">
+      <div class="p-field p-mb-4">
+        <span class="p-float-label">
+          <input
+            id="username"
+            type="text"
+            pInputText
+            formControlName="username"
+            [class.p-invalid]="isFieldInvalid('username')"
+            autocomplete="username"
+          />
+          <label for="username">Username</label>
+        </span>
+        <small class="p-error p-d-block p-mt-1" *ngIf="isFieldInvalid('username')">
+          {{ getErrorMessage('username') }}
+        </small>
+      </div>
+
+      <div class="p-field p-mb-4">
+        <span class="p-float-label">
+          <p-password
+            id="password"
+            formControlName="password"
+            [toggleMask]="true"
+            [feedback]="false"
+            [class.p-invalid]="isFieldInvalid('password')"
+            autocomplete="current-password"
+          ></p-password>
+          <label for="password">Password</label>
+        </span>
+        <small class="p-error p-d-block p-mt-1" *ngIf="isFieldInvalid('password')">
+          {{ getErrorMessage('password') }}
+        </small>
+      </div>
+
+      <div class="p-mb-4">
+        <button
+          pButton
+          type="submit"
+          label="Login"
+          class="p-button-lg w-full gradient-button"
+          [loading]="loading"
+          [disabled]="loading"
+        ></button>
+      </div>
+
+    <div class="p-text-center">
+      <span class="text-secondary-medium">Don't have an account? </span>
+      <a (click)="goToRegister()" class="register-link">
+        Register here
+      </a>
+    </div>
+  </form>
+</app-auth-layout>

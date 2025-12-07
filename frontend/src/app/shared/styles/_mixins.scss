@@ -1,0 +1,118 @@
+@import 'variables';
+
+@mixin glass-effect {
+    background: $glass-background;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: $border-radius-lg;
+    border: 1px solid $glass-border;
+    box-shadow: $glass-shadow;
+}
+
+@mixin gradient-button($gradient: $gradient-primary) {
+    background: $gradient;
+    border: none;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    transition: all $transition-fast;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: $shadow-md;
+    }
+}
+
+@mixin status-badge($bg-color, $text-color) {
+    display: inline-flex;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: $spacing-xs $spacing-md;
+    border-radius: $border-radius-xl;
+    font-weight: 600;
+    font-size: 0.9rem;
+    background: $bg-color;
+    color: $text-color;
+
+    i {
+        color: $text-color;
+    }
+}
+
+@mixin card-hover {
+    transition: all $transition-fast;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: $shadow-md;
+    }
+}
+
+@mixin responsive-flex-column {
+    @media (max-width: 768px) {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@mixin medal-badge($color, $gradient, $shadow-color) {
+    background: $gradient;
+    color: white;
+    border-color: $color;
+    box-shadow: 0 4px 12px rgba($shadow-color, 0.4);
+}
+
+@mixin page-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin: 0 0 $spacing-xs 0;
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+
+    i {
+        color: $primary-purple;
+    }
+
+    @media (max-width: 768px) {
+        font-size: 2rem;
+    }
+}
+
+@mixin card-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin: 0 0 $spacing-lg 0;
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+
+    i {
+        color: $primary-purple;
+    }
+}
+
+@mixin empty-state {
+    text-align: center;
+    padding: $spacing-2xl $spacing-xl;
+
+    .empty-icon {
+        font-size: 4rem;
+        color: $text-lighter;
+        margin-bottom: $spacing-md;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+        color: $text-medium;
+        margin-bottom: $spacing-xs;
+    }
+
+    p {
+        color: $text-light;
+        font-size: 1rem;
+        margin-bottom: $spacing-lg;
+    }
+}

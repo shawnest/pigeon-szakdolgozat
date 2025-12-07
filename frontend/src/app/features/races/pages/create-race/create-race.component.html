@@ -1,0 +1,100 @@
+<div class="create-race-container">
+  <p-toast></p-toast>
+
+  <div class="header-section">
+    <button pButton type="button" icon="pi pi-arrow-left" class="p-button-text back-button" 
+      (click)="cancel()" label="Back to Races"></button>
+
+    <h1 class="page-title">
+      <i class="pi pi-plus-circle"></i>
+      Create New Race
+    </h1>
+    <p class="page-subtitle">Add a new race for pigeon enthusiasts</p>
+  </div>
+
+  <div class="form-card glass-effect">
+    <form [formGroup]="raceForm" (ngSubmit)="onSubmit()" class="p-fluid">
+      <div class="p-field p-mb-4">
+        <span class="p-float-label">
+          <input
+            id="location"
+            type="text"
+            pInputText
+            formControlName="location"
+            [class.p-invalid]="isFieldInvalid('location')"
+          />
+          <label for="location">Race Location *</label>
+        </span>
+        <small class="p-error p-d-block p-mt-1" *ngIf="isFieldInvalid('location')">
+          {{ getErrorMessage('location') }}
+        </small>
+        <small class="p-text-secondary p-d-block p-mt-1" *ngIf="!isFieldInvalid('location')">
+          Enter the location where pigeons will be released (e.g., "Paris, France")
+        </small>
+      </div>
+
+      <div class="p-field p-mb-4">
+        <span class="p-float-label">
+          <input
+            id="distance"
+            type="number"
+            pInputText
+            formControlName="distance"
+            [class.p-invalid]="isFieldInvalid('distance')"
+            step="0.1"
+            min="1"
+          />
+          <label for="distance">Distance (km) *</label>
+        </span>
+        <small class="p-error p-d-block p-mt-1" *ngIf="isFieldInvalid('distance')">
+          {{ getErrorMessage('distance') }}
+        </small>
+        <small class="p-text-secondary p-d-block p-mt-1" *ngIf="!isFieldInvalid('distance')">
+          Distance from release point to home loft in kilometers
+        </small>
+      </div>
+
+      <div class="p-field p-mb-4">
+        <label for="liberationDateTime" class="field-label">Liberation Date & Time *</label>
+        <p-calendar
+          id="liberationDateTime"
+          formControlName="liberationDateTime"
+          [showTime]="true"
+          [showSeconds]="false"
+          [minDate]="minDate"
+          dateFormat="yy-mm-dd"
+          [showIcon]="true"
+          [class.p-invalid]="isFieldInvalid('liberationDateTime')"
+          placeholder="Select date and time"
+        ></p-calendar>
+        <small class="p-error p-d-block p-mt-1" *ngIf="isFieldInvalid('liberationDateTime')">
+          {{ getErrorMessage('liberationDateTime') }}
+        </small>
+        <small class="p-text-secondary p-d-block p-mt-1" *ngIf="!isFieldInvalid('liberationDateTime')">
+          When will the pigeons be released?
+        </small>
+      </div>
+
+      <div class="button-group">
+        <button
+          pButton
+          type="button"
+          label="Cancel"
+          icon="pi pi-times"
+          class="p-button-lg p-button-outlined cancel-button"
+          (click)="cancel()"
+          [disabled]="submitting"
+        ></button>
+        <button
+          pButton
+          type="submit"
+          label="Create Race"
+          icon="pi pi-check"
+          class="p-button-lg create-button"
+          [loading]="submitting"
+          [disabled]="submitting || raceForm.invalid"
+        ></button>
+      </div>
+    </form>
+  </div>
+</div>

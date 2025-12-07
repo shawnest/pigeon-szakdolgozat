@@ -1,0 +1,108 @@
+<app-auth-layout 
+  title="Create Account" 
+  subtitle="Join the Pigeon Racing Community">
+  <p-toast></p-toast>
+  
+  <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="p-fluid">
+      <div class="p-field p-mb-4">
+        <span class="p-float-label">
+          <input
+            id="username"
+            type="text"
+            pInputText
+            formControlName="username"
+            [class.p-invalid]="isFieldInvalid('username')"
+            autocomplete="username"
+          />
+          <label for="username">Username</label>
+        </span>
+        <small class="p-error p-d-block p-mt-1" *ngIf="isFieldInvalid('username')">
+          {{ getErrorMessage('username') }}
+        </small>
+        <small class="p-text-secondary p-d-block p-mt-1" *ngIf="!isFieldInvalid('username')">
+          3-50 characters, letters, numbers, underscore, or hyphen
+        </small>
+      </div>
+
+      <div class="p-field p-mb-4">
+        <span class="p-float-label">
+          <input
+            id="email"
+            type="email"
+            pInputText
+            formControlName="email"
+            [class.p-invalid]="isFieldInvalid('email')"
+            autocomplete="email"
+          />
+          <label for="email">Email</label>
+        </span>
+        <small class="p-error p-d-block p-mt-1" *ngIf="isFieldInvalid('email')">
+          {{ getErrorMessage('email') }}
+        </small>
+      </div>
+
+      <div class="p-field p-mb-4">
+        <span class="p-float-label">
+          <p-password
+            id="password"
+            formControlName="password"
+            [toggleMask]="true"
+            [feedback]="true"
+            [class.p-invalid]="isFieldInvalid('password')"
+            autocomplete="new-password"
+          >
+            <ng-template pTemplate="header">
+              <h6 class="p-mb-2">Password Requirements</h6>
+            </ng-template>
+            <ng-template pTemplate="footer">
+              <p class="p-mt-2 p-mb-0">Suggestions:</p>
+              <ul class="p-pl-3 p-mt-1 p-mb-0">
+                <li>At least 8 characters</li>
+                <li>Mix of uppercase and lowercase</li>
+                <li>Include numbers and symbols</li>
+              </ul>
+            </ng-template>
+          </p-password>
+          <label for="password">Password</label>
+        </span>
+        <small class="p-error p-d-block p-mt-1" *ngIf="isFieldInvalid('password')">
+          {{ getErrorMessage('password') }}
+        </small>
+      </div>
+
+      <div class="p-field p-mb-4">
+        <span class="p-float-label">
+          <p-password
+            id="passwordConfirmation"
+            formControlName="passwordConfirmation"
+            [toggleMask]="true"
+            [feedback]="false"
+            [class.p-invalid]="isFieldInvalid('passwordConfirmation')"
+            autocomplete="new-password"
+          ></p-password>
+          <label for="passwordConfirmation">Confirm Password</label>
+        </span>
+        <small class="p-error p-d-block p-mt-1" *ngIf="isFieldInvalid('passwordConfirmation')">
+          {{ getErrorMessage('passwordConfirmation') }}
+        </small>
+      </div>
+
+      <div class="p-mb-4">
+        <button
+          pButton
+          type="submit"
+          label="Create Account"
+          class="p-button-lg w-full gradient-button"
+          [loading]="loading"
+          [disabled]="loading"
+        ></button>
+      </div>
+
+    <div class="p-text-center">
+      <span class="text-secondary-medium">Already have an account? </span>
+      <a (click)="goToLogin()" class="login-link">
+        Login here
+      </a>
+    </div>
+  </form>
+</app-auth-layout>
